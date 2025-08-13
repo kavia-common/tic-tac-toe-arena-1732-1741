@@ -1,0 +1,171 @@
+.todo-page {
+  width: 414px;
+  min-height: 896px;
+  margin: 0 auto;
+  position: relative;
+  background: var(--color-ffffff); /* screen bg */
+  font-family: var(--font-jost);
+  color: var(--color-000000);
+}
+
+/* Status Bar (height 44px) */
+.status-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+
+.status-time {
+  font-family: var(--font-jost);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 21.7px;
+  color: var(--color-000000);
+}
+
+.status-icons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* AppBar (height 118px) with background color style_2 (#9395d3) */
+.appbar {
+  position: relative;
+  height: 118px;
+  width: 100%;
+  background: var(--color-9395d3);
+  border: none;
+}
+
+.appbar-title {
+  position: absolute;
+  left: 19px;        /* from Figma x offset approx */
+  top: 60px;         /* vertical position within 118px height */
+  font-size: var(--typo-8-size);
+  font-weight: var(--typo-8-weight);
+  line-height: var(--typo-8-line);
+  color: var(--typo-8-color);
+}
+
+.appbar-calendar {
+  position: absolute;
+  top: 47px;         /* from Figma y offset approx */
+  right: 7px;        /* from Figma right margin approx */
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+}
+
+/* Filter Bar (height 68px), white background */
+.filter-bar {
+  height: 68px;
+  background: var(--color-ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-label {
+  font-size: 10px;
+  line-height: 14.45px;
+}
+
+.filter-label.all {
+  color: var(--typo-6-color);
+}
+
+.filter-label.completed {
+  color: var(--typo-7-color);
+}
+
+/* Todo list area */
+.todo-list {
+  padding: 14px 7px 100px 7px; /* left/right margins ~7px; bottom space for FAB */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Card style_22: white bg, radius 15, shadow_0 */
+.todo-card {
+  width: calc(100% - 14px); /* 414 - 14 = 400px */
+  margin: 0 7px;
+  height: 82px;
+  background: var(--color-ffffff);
+  border-radius: var(--radius-15);
+  box-shadow: var(--shadow-0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 19px;
+}
+
+.todo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.todo-title {
+  font-size: var(--typo-9-size);
+  font-weight: var(--typo-9-weight);
+  line-height: var(--typo-9-line);
+  color: var(--typo-9-color);
+}
+
+.todo-subtitle {
+  font-size: var(--typo-10-size);
+  font-weight: var(--typo-10-weight);
+  line-height: var(--typo-10-line);
+  color: var(--typo-10-color);
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Floating Add Button - style_21 shadow, ellipse style_2 bg (#9395d3) */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 70px;
+  height: 70px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-9395d3);
+  box-shadow: var(--shadow-0);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.fab:focus {
+  outline: 2px solid var(--color-b3b7ee);
+  outline-offset: 2px;
+}
+
+/* Basic responsiveness: center and scale on narrower screens */
+@media (max-width: 420px) {
+  .todo-page {
+    width: 100%;
+    min-height: 100vh;
+  }
+  .todo-card {
+    width: calc(100% - 14px);
+  }
+}
